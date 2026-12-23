@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2564cf"><meta name="description" content="منظم مهامك اليومية ببساطة"><title>يومي — مهامي</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">✓</div><div><strong>يومي</strong><small>نظّم يومك.. أنجز أكثر</small></div></div>
+    <button class="nav-item active" data-view="today"><span>☀</span> يومي <b id="todayCount">0</b></button>
+    <button class="nav-item" data-view="important"><span>☆</span> المهم <b id="importantCount">0</b></button>
+    <button class="nav-item" data-view="planned"><span>▦</span> مجدولة <b id="plannedCount">0</b></button>
+    <button class="nav-item" data-view="all"><span>☷</span> كل المهام <b id="allCount">0</b></button>
+    <div class="side-label">قوائمي</div>
+    <div id="listNav"></div>
+    <button class="add-list" id="addListBtn">＋ إضافة قائمة</button>
+    <div class="sidebar-bottom"><span class="sync-dot"></span> بياناتك محفوظة على هذا الجهاز</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><div class="crumb">مساحة العمل <span>/</span> <b id="topTitle">يومي</b></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تبديل المظهر">◐</button><div class="avatar">م</div></div></header>
+    <section class="content">
+      <div class="heading-row"><div><div class="eyebrow" id="dateLabel"></div><h1 id="pageTitle">يومي</h1><p id="pageSubtitle">ابدأ يومك بخطوة صغيرة وأنجز أهدافك.</p></div><div class="progress-card"><div class="progress-ring" id="progressRing"><span id="progressPct">0%</span></div><div><b>إنجاز اليوم</b><small id="progressText">0 من 0 مهام</small></div></div></div>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="searchInput" placeholder="ابحث عن مهمة..."></label><button class="filter-btn" id="sortBtn">↕ <span>الأحدث</span></button></div>
+      <form class="new-task" id="taskForm"><span class="plus">＋</span><input id="taskInput" maxlength="120" placeholder="أضف مهمة جديدة..." autocomplete="off" required><input id="taskDate" type="date" aria-label="تاريخ المهمة"><select id="taskListSelect" aria-label="القائمة"></select><button type="submit">إضافة</button></form>
+      <div class="section-head"><h2 id="sectionTitle">المهام</h2><span id="taskTotal">0 مهمة</span></div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty"><div class="empty-art">☀</div><h3>كل شيء هادئ هنا!</h3><p>أضف أول مهمة وابدأ في تنظيم يومك.</p></div>
+      <section class="completed-section" id="completedSection" hidden><button id="toggleCompleted" class="completed-toggle">⌄ المهام المكتملة <span id="completedCount">0</span></button><div id="completedList"></div></section>
+    </section>
+    <footer>يومي <span>•</span> مساحة بسيطة ليوم أكثر ترتيبًا</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<dialog id="listDialog"><form method="dialog" id="listForm"><div class="dialog-head"><h3>قائمة جديدة</h3><button class="icon-btn" value="cancel">×</button></div><label>اسم القائمة<input id="listName" maxlength="30" placeholder="مثلاً: الشغل أو البيت" required></label><div class="dialog-actions"><button value="cancel" class="ghost">إلغاء</button><button id="saveList" value="default" class="primary">إنشاء القائمة</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
