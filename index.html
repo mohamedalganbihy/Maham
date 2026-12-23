@@ -17,6 +17,7 @@
     <button class="add-list" id="addListBtn">＋ إضافة قائمة</button>
     <div class="sidebar-bottom"><span class="sync-dot"></span> بياناتك محفوظة على هذا الجهاز</div>
   </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
   <main class="main">
     <header class="topbar"><button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button><div class="crumb">مساحة العمل <span>/</span> <b id="topTitle">يومي</b></div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تبديل المظهر">◐</button><div class="avatar">م</div></div></header>
     <section class="content">
@@ -32,6 +33,14 @@
   </main>
 </div>
 <div class="toast" id="toast"></div>
+<dialog id="editDialog"><form id="editForm"><div class="dialog-head"><h3>تعديل المهمة</h3><button type="button" class="icon-btn" onclick="document.getElementById('editDialog').close()">×</button></div>
+<label>اسم المهمة<input id="editTitle" maxlength="120" required></label>
+<div class="edit-grid"><label>التاريخ<input id="editDate" type="date"></label><label>الوقت<input id="editTime" type="time"></label></div>
+<label>تكرار المهمة<select id="editRepeat"><option value="none">بدون تكرار</option><option value="daily">يوميًا</option><option value="weekly">أسبوعيًا</option><option value="monthly">شهريًا</option></select></label>
+<label>القائمة<select id="editList"></select></label>
+<label class="check-label"><input id="editReminder" type="checkbox"> تنبيه عند الموعد</label>
+<label class="check-label"><input id="editImportant" type="checkbox"> مهمة مهمة</label>
+<div class="dialog-actions"><button type="button" class="ghost" id="testSound">تجربة صوت التنبيه</button><button type="button" class="ghost" id="enableAlerts">تفعيل الإشعارات</button><button type="submit" class="primary">حفظ التعديلات</button></div></form></dialog>
 <dialog id="listDialog"><form method="dialog" id="listForm"><div class="dialog-head"><h3>قائمة جديدة</h3><button class="icon-btn" value="cancel">×</button></div><label>اسم القائمة<input id="listName" maxlength="30" placeholder="مثلاً: الشغل أو البيت" required></label><div class="dialog-actions"><button value="cancel" class="ghost">إلغاء</button><button id="saveList" value="default" class="primary">إنشاء القائمة</button></div></form></dialog>
 <script src="app.js"></script>
 </body></html>
