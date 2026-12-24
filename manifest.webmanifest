@@ -1,1 +1,18 @@
-{"name":"يومي - مهامي اليومية","short_name":"يومي","description":"منظم مهامك اليومية ببساطة","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f8fb","theme_color":"#2564cf","lang":"ar","dir":"rtl","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "الجنبيهي لإدارة المحل",
+  "short_name": "الجنبيهي",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0c0e",
+  "theme_color": "#101010",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
